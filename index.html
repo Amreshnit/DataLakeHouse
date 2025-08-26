@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Architecture Made Simple: A Complete Teaching Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.8em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .teaching-intro {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2em;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .learning-objectives {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .learning-objectives h3 {
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .learning-objectives ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .learning-objectives li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .learning-objectives li::before {
+            content: "🎯";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        h2 {
+            color: #2d3436;
+            margin: 50px 0 25px 0;
+            font-size: 2.2em;
+            border-bottom: 4px solid #74b9ff;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+        
+        h3 {
+            color: #0984e3;
+            margin: 25px 0 15px 0;
+            font-size: 1.6em;
+        }
+        
+        .lesson-section {
+            margin: 60px 0;
+            padding: 40px;
+            border: 3px solid #ddd;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #74b9ff, #00b894);
+        }
+        
+        .lesson-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .real-world-example {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border: 3px solid #e17055;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .real-world-example::before {
+            content: "💡 Real World Example";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #e17055;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .simple-explanation {
+            background: linear-gradient(135deg, #a8e6cf, #88d8c0);
+            border: 3px solid #00b894;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+            font-size: 1.1em;
+        }
+        
+        .simple-explanation::before {
+            content: "🎓 Simple Explanation";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #00b894;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .evolution-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 50px 0;
+            padding: 25px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+        
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+            z-index: 2;
+            position: relative;
+            color: white;
+            min-width: 150px;
+            margin: 10px;
+        }
+        
+        .timeline-item h3 {
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-arrow {
+            font-size: 2.5em;
+            color: rgba(255, 255, 255, 0.8);
+            z-index: 1;
+            margin: 0 10px;
+        }
+        
+        .diagram {
+            background: white;
+            border: 3px solid #74b9ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .diagram h4 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #74b9ff;
+            padding-bottom: 10px;
+        }
+        
+        .data-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        
+        .component {
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            min-width: 140px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .component:hover {
+            transform: translateY(-8px);
+        }
+        
+        .source { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .etl { background: linear-gradient(135deg, #4834d4, #686de0); }
+        .storage { background: linear-gradient(135deg, #00d2d3, #54a0ff); }
+        .analytics { background: linear-gradient(135deg, #ff9ff3, #f368e0); }
+        .ml { background: linear-gradient(135deg, #feca57, #ff9f43); }
+        
+        .arrow {
+            font-size: 2.5em;
+            color: #74b9ff;
+            font-weight: bold;
+        }
+        
+        .teaching-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .advantages, .challenges {
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .advantages {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 6px solid #28a745;
+        }
+        
+        .challenges {
+            background: linear-gradient(135deg, #f8d7da, #f1b0b7);
+            border-left: 6px solid #dc3545;
+        }
+        
+        .advantages h4, .challenges h4 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .advantages h4 { color: #155724; }
+        .challenges h4 { color: #721c24; }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        li {
+            margin: 12px 0;
+            padding: 10px 0;
+            position: relative;
+            font-size: 1.05em;
+        }
+        
+        .advantages li::before {
+            content: "✅";
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+        
+        .challenges li::before {
+            content: "⚠️";
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+        
+        .teaching-steps {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 3px solid #2196f3;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+        
+        .teaching-steps h3 {
+            color: #1565c0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .step {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            border-left: 5px solid #2196f3;
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            background: #2196f3;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .key-takeaway {
+            background: linear-gradient(135deg, #ff7675, #fd79a8);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 3px solid #74b9ff;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .feature-card h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border: 3px solid #e17055;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+        
+        .quiz-section h3 {
+            color: #d63031;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-question {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .summary-box {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .summary-box h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-bottom: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .teaching-points {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-flow {
+                flex-direction: column;
+            }
+            
+            .evolution-timeline {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .timeline-arrow {
+                transform: rotate(90deg);
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Data Architecture Made Simple: Complete Teaching Guide</h1>
+        
+        <div class="teaching-intro">
+            <h3>Welcome to Your Data Journey! 🚀</h3>
+            <p>Think of this as your friendly guide to understanding how companies store and use their data. We'll start simple and build up to advanced concepts - just like learning to drive before flying a plane!</p>
+        </div>
+        
+        <div class="learning-objectives">
+            <h3>🎯 What You'll Learn Today</h3>
+            <ul>
+                <li>Why companies need different ways to store data (and why they keep changing!)</li>
+                <li>How data storage evolved from simple warehouses to smart lakehouses</li>
+                <li>What Delta Lake and Databricks are (and why everyone's talking about them)</li>
+                <li>How to organize data like a professional using Medallion Architecture</li>
+                <li>Real-world examples you can relate to</li>
+            </ul>
+        </div>
+        
+        <div class="evolution-timeline">
+            <div class="timeline-item">
+                <h3>Data Warehouse</h3>
+                <p>1990s-2000s</p>
+                <p>"The Library"</p>
+            </div>
+            <div class="timeline-arrow">→</div>
+            <div class="timeline-item">
+                <h3>Data Lake</h3>
+                <p>2000s-2010s</p>
+                <p>"The Storage Unit"</p>
+            </div>
+            <div class="timeline-arrow">→</div>
+            <div class="timeline-item">
+                <h3>Lakehouse</h3>
+                <p>2010s-Present</p>
+                <p>"The Smart Home"</p>
+            </div>
+            <div class="timeline-arrow">→</div>
+            <div class="timeline-item">
+                <h3>Delta Lake</h3>
+                <p>Present-Future</p>
+                <p>"The Security System"</p>
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <div class="lesson-number">Lesson 1</div>
+            <h2>📚 Data Warehouse: The Traditional Library</h2>
+            
+            <div class="simple-explanation">
+                <p><strong>Imagine a perfectly organized library...</strong> Every book has its place, there's a card catalog system, and the librarian knows exactly where everything is. That's a data warehouse - super organized, but very strict about how things are arranged!</p>
+            </div>
+            
+            <div class="real-world-example">
+                <p><strong>Think of it like this:</strong> Your bank needs to create monthly statements. They take data from ATM transactions, online banking, and branch visits, clean it up, and put it in perfectly organized tables. When you need your statement, they can quickly pull it together because everything follows the same format.</p>
+            </div>
+            
+            <div class="diagram">
+                <h4>How a Data Warehouse Works</h4>
+                <img src="https://www.interviewbit.com/blog/wp-content/uploads/2022/06/Data-Warehouse-Architecture-1024x371.png" alt="Data Warehouse Architecture Diagram" style="max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div class="data-flow">
+                    <div class="component source">Your Business Systems<br>(Sales, HR, Finance)</div>
+                    <div class="arrow">→</div>
+                    <div class="component etl">Clean & Organize<br>(ETL Process)</div>
+                    <div class="arrow">→</div>
+                    <div class="component storage">Data Warehouse<br>(Super Organized)</div>
+                    <div class="arrow">→</div>
+                    <div class="component analytics">Reports & Dashboards<br>(What managers see)</div>
+                </div>
+            </div>
+            
+            <div class="teaching-steps">
+                <h3>🔧 How Data Warehouses Work (Step by Step)</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>Collect:</strong> Gather data from different business systems (like collecting books from different topics)
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>Clean:</strong> Make sure all data follows the same rules (like organizing books by the same system)
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>Store:</strong> Put clean data in organized tables (like putting books on labeled shelves)
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <strong>Query:</strong> Business users can quickly find what they need (like finding a book using the catalog)
+                </div>
+            </div>
+            
+            <div class="teaching-points">
+                <div class="advantages">
+                    <h4>✅ Why Data Warehouses are Great</h4>
+                    <ul>
+                        <li>Lightning-fast reports because everything is pre-organized</li>
+                        <li>Data quality is guaranteed - no messy or wrong information</li>
+                        <li>Perfect for business reports and dashboards</li>
+                        <li>Works amazingly well for traditional business questions</li>
+                        <li>Very reliable and secure</li>
+                        <li>Lots of tools and people know how to use them</li>
+                    </ul>
+                </div>
+                <div class="challenges">
+                    <h4>⚠️ The Problems They Face</h4>
+                    <ul>
+                        <li>Very expensive to build and maintain (like building a custom library)</li>
+                        <li>Takes forever to add new types of data (imagine rearranging the whole library!)</li>
+                        <li>Can't handle videos, images, or social media posts</li>
+                        <li>Not good for modern AI and machine learning</li>
+                        <li>Data might be hours or days old by the time you see it</li>
+                        <li>Very rigid - hard to change once built</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="key-takeaway">
+                🎯 <strong>Key Takeaway:</strong> Data warehouses are like perfectly organized libraries - amazing for finding specific things quickly, but terrible when you want to change the organization system or add new types of content!
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <div class="lesson-number">Lesson 2</div>
+            <h2>🌊 Data Lake: The Everything Storage Unit</h2>
+            
+            <div class="simple-explanation">
+                <p><strong>Now imagine a huge storage unit...</strong> You can throw anything in there - boxes, furniture, photos, old computers. You don't need to organize it first, just dump it in and figure out what to do with it later. That's a data lake!</p>
+            </div>
+            
+            <div class="real-world-example">
+                <p><strong>Real example:</strong> Netflix stores everything - your viewing history, movie files, user reviews, social media mentions, even data about when you pause or rewind. They don't know what they'll need for their next AI recommendation system, so they keep everything "just in case."</p>
+            </div>
+            
+            <div class="teaching-steps">
+                <h3>🤔 Why Did Data Lakes Become Popular?</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>The Internet Exploded:</strong> Suddenly companies had social media posts, videos, website clicks, mobile app data - stuff that doesn't fit in neat tables
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>Big Data Arrived:</strong> We went from megabytes to terabytes to petabytes of data - traditional systems couldn't handle it
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>AI Needed Raw Data:</strong> Machine learning works better with original, unprocessed data rather than pre-organized summaries
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <strong>Cloud Made Storage Cheap:</strong> Storing massive amounts of data became affordable for everyone
+                </div>
+            </div>
+            
+            <div class="diagram">
+                <h4>How a Data Lake Works</h4>
+                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250617175437148442/Datalake-Architecture.webp" alt="Data Lake Architecture Diagram" style="max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div class="data-flow">
+                    <div class="component source">Everything!<br>(Videos, Logs, Social, Sensors)</div>
+                    <div class="arrow">→</div>
+                    <div class="component storage">Data Lake<br>(Store Now, Organize Later)</div>
+                    <div class="arrow">→</div>
+                    <div class="component analytics">Different Tools<br>(AI, Analytics, Reports)</div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <div class="component ml" style="display: inline-block; margin: 0 10px;">AI & Machine Learning</div>
+                    <div class="component analytics" style="display: inline-block; margin: 0 10px;">Data Science</div>
+                    <div class="component etl" style="display: inline-block; margin: 0 10px;">Custom Processing</div>
+                </div>
+            </div>
+            
+            <div class="teaching-points">
+                <div class="advantages">
+                    <h4>✅ Why Data Lakes are Amazing</h4>
+                    <ul>
+                        <li>Store anything - videos, tweets, sensor data, you name it!</li>
+                        <li>Super cheap storage (like renting a huge warehouse)</li>
+                        <li>No need to decide the structure upfront</li>
+                        <li>Perfect for AI and machine learning experiments</li>
+                        <li>Can scale to store petabytes of data</li>
+                        <li>Keep the original data forever - never lose information</li>
+                    </ul>
+                </div>
+                <div class="challenges">
+                    <h4>⚠️ The Dark Side of Data Lakes</h4>
+                    <ul>
+                        <li>Can become "data swamps" - nobody knows what's in there!</li>
+                        <li>Terrible performance for simple business reports</li>
+                        <li>No data quality control - garbage in, garbage stays</li>
+                        <li>Security nightmare - sensitive data mixed with everything</li>
+                        <li>Hard to find what you're looking for</li>
+                        <li>Can become expensive to maintain over time</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="key-takeaway">
+                🎯 <strong>Key Takeaway:</strong> Data lakes are like storage units - great for keeping everything, but you might spend forever looking for your winter clothes when you need them!
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <div class="lesson-number">Lesson 3</div>
+            <h2>🏠 Lakehouse: The Smart Home Solution</h2>
+            
+            <div class="simple-explanation">
+                <p><strong>Imagine the perfect house...</strong> It has the spaciousness of a warehouse but the organization of a library. You can store anything, but smart systems help you find and organize things automatically. That's a lakehouse!</p>
+            </div>
+            
+            <div class="real-world-example">
+                <p><strong>Think about Spotify:</strong> They need to store billions of songs (like a data lake) but also need lightning-fast recommendations and playlists (like a data warehouse). A lakehouse lets them do both with the same data - store raw listening data AND create instant personalized playlists.</p>
+            </div>
+            
+            <div class="teaching-steps">
+                <h3>💡 The "Aha!" Moment: Why Lakehouses Were Created</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>The Problem:</strong> Companies ended up with BOTH expensive data warehouses AND messy data lakes, managing two separate systems
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>The Cost:</strong> Data teams spent most of their time moving data between systems instead of creating value
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>The Solution:</strong> "What if we could add data warehouse features ON TOP of a data lake?"
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <strong>The Magic:</strong> Create a "metadata layer" that makes a data lake act like a data warehouse when needed
+                </div>
+            </div>
+            
+            <div class="diagram">
+                <h4>How a Lakehouse Works</h4>
+                <img src="https://databricks.com/wp-content/uploads/2020/01/data-lakehouse-new.png" alt="Lakehouse Architecture Diagram" style="max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div class="data-flow">
+                    <div class="component source">All Your Data Sources</div>
+                    <div class="arrow">→</div>
+                    <div class="component storage">Lakehouse<br>(Lake Storage + Warehouse Features)</div>
+                    <div class="arrow">→</div>
+                    <div class="component analytics">Everything Works!<br>(BI + AI + Analytics)</div>
+                </div>
+                <div style="margin-top: 30px; text-align: center;">
+                    <div style="background: linear-gradient(135deg, #00b894, #00cec9); color: white; padding: 20px; border-radius: 15px; display: inline-block;">
+                        <strong>🧠 The Smart Layer</strong><br>
+                        Keeps track of data quality, versions, and organization<br>
+                        <small>(Like having a smart home system that knows where everything is)</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="teaching-points">
+                <div class="advantages">
+                    <h4>✅ Best of Both Worlds</h4>
+                    <ul>
+                        <li>Store anything like a data lake, but with data warehouse performance</li>
+                        <li>One system instead of managing two separate ones</li>
+                        <li>Data quality controls prevent bad data from spreading</li>
+                        <li>Can handle both traditional reports AND AI workloads</li>
+                        <li>Much cheaper than traditional data warehouses</li>
+                        <li>Built for cloud - scales automatically</li>
+                    </ul>
+                </div>
+                <div class="challenges">
+                    <h4>⚠️ Growing Pains</h4>
+                    <ul>
+                        <li>Still relatively new - fewer experts available</li>
+                        <li>Requires learning modern data tools and techniques</li>
+                        <li>Can be complex to set up initially</li>
+                        <li>Might lock you into specific cloud providers</li>
+                        <li>Best practices still evolving - learning as we go</li>
+                        <li>Migration from existing systems can be challenging</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="key-takeaway">
+                🎯 <strong>Key Takeaway:</strong> Lakehouses are like smart homes - they give you the space you need with intelligent systems that help you stay organized and find things quickly!
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <div class="lesson-number">Lesson 4</div>
+            <h2>∆ Delta Lake: The Security System for Your Data</h2>
+            
+            <div class="simple-explanation">
+                <p><strong>Think of Delta Lake as the security system for your smart home...</strong> It keeps track of who enters, what changes, and makes sure nothing gets lost or corrupted. It's not a new house - it's the technology that makes your existing house much safer and smarter!</p>
+            </div>
+            
+            <div class="real-world-example">
+                <p><strong>Imagine you're running an online store:</strong> Every second, you're getting new orders, inventory updates, and customer data. Without Delta Lake, if something goes wrong during an update, you might lose sales data or show wrong inventory levels. With Delta Lake, every change is tracked and can be rolled back - like having a perfect security camera system for your data!</p>
+            </div>
+            
+            <div class="teaching-steps">
+                <h3>🔧 What Delta Lake Actually Does (In Simple Terms)</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>Keeps a Perfect Diary:</strong> Every change to your data is recorded in a special log file - like a security camera for your data
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>Prevents Data Corruption:</strong> If something goes wrong during a data update, it can undo the changes - like having an "undo" button for your entire database
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>Time Travel:</strong> You can see what your data looked like yesterday, last week, or last month - like having a time machine for your information
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <strong>Quality Control:</strong> It can enforce rules about what data is allowed in - like having a bouncer at your data nightclub!
+                </div>
+            </div>
+            
+            <div class="diagram">
+                <h4>How Delta Lake Works</h4>
+                <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*aBMIgVjk-Ikluokru9kAkg.png" alt="Delta Lake Architecture Detailed Diagram" style="max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div class="data-flow">
+                    <div class="component source">Live Data Streams<br>(Real-time updates)</div>
+                    <div class="arrow">→</div>
+                    <div class="component storage">Delta Lake<br>(Data + Security Log)</div>
+                    <div class="arrow">→</div>
+                    <div class="component analytics">Reliable Analytics<br>(Always correct data)</div>
+                </div>
+                <div style="margin-top: 30px; text-align: center;">
+                    <div style="background: linear-gradient(135deg, #ff7675, #fd79a8); color: white; padding: 20px; border-radius: 15px; display: inline-block;">
+                        <strong>🛡️ The Transaction Log</strong><br>
+                        A special diary that tracks every single change<br>
+                        <small>(Like a security system that never forgets anything)</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔄 ACID Transactions</h4>
+                    <p><strong>Like a Bank Transaction</strong></p>
+                    <p>Either the data update completely succeeds or completely fails - no half-finished updates that corrupt your data!</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🕰️ Time Travel</h4>
+                    <p><strong>Your Data Time Machine</strong></p>
+                    <p>Made a mistake? Accidentally deleted something? Just go back in time to when your data was perfect!</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Schema Evolution</h4>
+                    <p><strong>Flexible but Safe</strong></p>
+                    <p>Need to add new columns? Delta Lake helps you do it safely without breaking existing reports.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🚀 Performance Boost</h4>
+                    <p><strong>Smart Organization</strong></p>
+                    <p>Automatically organizes data so your queries run faster - like having a super-efficient filing system.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 Batch + Streaming</h4>
+                    <p><strong>Handle Everything</strong></p>
+                    <p>Whether you're loading data once a day or every second, Delta Lake handles both perfectly.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🛡️ Data Quality</h4>
+                    <p><strong>Built-in Bouncer</strong></p>
+                    <p>Set rules about what data is allowed in, and Delta Lake enforces them automatically.</p>
+                </div>
+            </div>
+            
+            <div class="teaching-points">
+                <div class="advantages">
+                    <h4>✅ Why Everyone Loves Delta Lake</h4>
+                    <ul>
+                        <li>Never lose data due to failed updates or crashes</li>
+                        <li>Can undo mistakes with time travel features</li>
+                        <li>Automatically prevents bad data from entering your system</li>
+                        <li>Makes queries run much faster with smart optimizations</li>
+                        <li>Works with existing tools - no need to throw away everything</li>
+                        <li>Open source - not locked to one vendor</li>
+                        <li>Handles both real-time and batch data seamlessly</li>
+                    </ul>
+                </div>
+                <div class="challenges">
+                    <h4>⚠️ Things to Consider</h4>
+                    <ul>
+                        <li>Primarily designed for Apache Spark (though expanding)</li>
+                        <li>Learning curve if your team is new to big data tools</li>
+                        <li>The transaction log can grow large over time</li>
+                        <li>Requires some tuning to get optimal performance</li>
+                        <li>Newer technology - still evolving rapidly</li>
+                        <li>Need expertise in modern data engineering practices</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="key-takeaway">
+                🎯 <strong>Key Takeaway:</strong> Delta Lake is like having a security system, backup system, and organization system all built into your data storage - it makes your data lake as reliable as a data warehouse!
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <div class="lesson-number">Lesson 5</div>
+            <h2>🧱 Databricks: Your Data Platform Butler</h2>
+            
+            <div class="simple-explanation">
+                <p><strong>Imagine hiring a super-smart butler for your mansion...</strong> They handle all the complicated stuff - managing the smart home systems, organizing events, coordinating with different service providers. That's Databricks - it manages all the complex data technology so your team can focus on getting insights!</p>
+            </div>
+            
+            <div class="real-world-example">
+                <p><strong>Real scenario:</strong> You're a data scientist at a retail company. Instead of spending weeks setting up servers, installing software, and configuring systems, you just log into Databricks and start analyzing customer data immediately. It's like having a personal assistant who already set up your entire office!</p>
+            </div>
+            
+            <div class="teaching-steps">
+                <h3>🤔 Why Does Databricks Exist?</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>The Pain:</strong> Big data tools like Apache Spark are powerful but incredibly complex to set up and manage
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>The Waste:</strong> Data teams spent 80% of their time managing infrastructure instead of analyzing data
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>The Solution:</strong> Create a managed platform that handles all the technical complexity automatically
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <strong>The Vision:</strong> Let data scientists focus on finding insights, not managing servers
+                </div>
+            </div>
+            
+            <div class="diagram">
+                <h4>How Databricks Simplifies Everything</h4>
+                <img src="https://docs.databricks.com/aws/en/assets/images/architecture-c2c83d23e2f7870f30137e97aaadea0b.png" alt="Databricks Architecture Overview" style="max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div class="data-flow">
+                    <div class="component source">You Just Click<br>(Web Interface)</div>
+                    <div class="arrow">↔</div>
+                    <div class="component storage">Databricks Magic<br>(Manages Everything)</div>
+                    <div class="arrow">↔</div>
+                    <div class="component analytics">Your Cloud Storage<br>(Your Data Stays Yours)</div>
+                </div>
+                <div style="margin-top: 30px; text-align: center;">
+                    <div style="background: linear-gradient(135deg, #74b9ff, #0984e3); color: white; padding: 20px; border-radius: 15px; display: inline-block;">
+                        <strong>🎩 The Databricks Butler</strong><br>
+                        Handles servers, software updates, scaling, security<br>
+                        <small>(You focus on insights, not infrastructure)</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🤝 Collaboration</h4>
+                    <p><strong>Like Google Docs for Data</strong></p>
+                    <p>Data scientists, engineers, and analysts can work together in shared notebooks with real-time collaboration.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ Auto-Scaling</h4>
+                    <p><strong>Smart Resource Management</strong></p>
+                    <p>Automatically adds computing power when you need it, saves money when you don't - like a smart thermostat for computers.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 Unified Platform</h4>
+                    <p><strong>One Place for Everything</strong></p>
+                    <p>Data engineering, data science, machine learning, and business analytics all in the same platform.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🚀 Optimized Spark</h4>
+                    <p><strong>Faster Than DIY</strong></p>
+                    <p>Databricks makes Apache Spark run 50x faster than doing it yourself - like having a race car tuned by Formula 1 engineers.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🤖 Built-in ML</h4>
+                    <p><strong>AI Made Easy</strong></p>
+                    <p>MLflow helps manage the entire machine learning lifecycle - from experiments to production deployment.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>☁️ Multi-Cloud</h4>
+                    <p><strong>Works Everywhere</strong></p>
+                    <p>Runs on AWS, Azure, or Google Cloud - you're not locked into one cloud provider.</p>
+                </div>
+            </div>
+            
+            <div class="teaching-points">
+                <div class="advantages">
+                    <h4>✅ Why Companies Choose Databricks</h4>
+                    <ul>
+                        <li>Get started in minutes instead of months</li>
+                        <li>No need to hire infrastructure specialists</li>
+                        <li>Built-in collaboration tools for team work</li>
+                        <li>Automatically scales up and down to save money</li>
+                        <li>Includes advanced security and compliance features</li>
+                        <li>Integrates with all major business tools</li>
+                        <li>Regular updates and new features without downtime</li>
+                    </ul>
+                </div>
+                <div class="challenges">
+                    <h4>⚠️ Trade-offs to Consider</h4>
+                    <ul>
+                        <li>Can get expensive for very large workloads</li>
+                        <li>Some vendor lock-in (though less than traditional systems)</li>
+                        <li>Still need to learn Spark and modern data concepts</li>
+                        <li>Limited ability to customize the underlying infrastructure</li>
+                        <li>Complex pricing model with multiple dimensions</li>
+                        <li>Requires reliable internet connection</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="key-takeaway">
+                🎯 <strong>Key Takeaway:</strong> Databricks is like having a world-class butler for your data mansion - they handle all the complicated stuff so you can focus on what matters: getting insights from your data!
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <div class="lesson-number">Lesson 6</div>
+            <h2>🥇🥈🥉 Medallion Architecture: The Three-Star Organization System</h2>
+            
+            <div class="simple-explanation">
+                <p><strong>Imagine organizing your entire house with a three-star system...</strong> Bronze room = stuff you just brought in and haven't sorted yet. Silver room = clean, organized, but still being worked on. Gold room = perfectly arranged and ready for guests. That's Medallion Architecture for data!</p>
+            </div>
+            
+            <div class="real-world-example">
+                <p><strong>Think about how a restaurant works:</strong> Raw ingredients come in the back door (Bronze), chefs prep and clean them in the kitchen (Silver), and beautiful dishes are served to customers (Gold). Each stage adds value and quality - same with data!</p>
+            </div>
+            
+            <div class="teaching-steps">
+                <h3>🎯 Why This Three-Layer System Works So Well</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>Different People Need Different Data:</strong> Engineers need raw data, analysts need clean data, executives need summaries
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>Progressive Quality:</strong> Each layer adds more quality and structure without losing information
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>Clear Responsibilities:</strong> Everyone knows what each layer is for and who owns it
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <strong>Debugging Made Easy:</strong> When something breaks, you know exactly which layer to check
+                </div>
+            </div>
+            
+            <div class="diagram">
+                <h4>The Medallion Architecture Journey</h4>
+                <img src="https://www.databricks.com/sites/default/files/inline-images/building-data-pipelines-with-delta-lake-120823.png" alt="Medallion Architecture Diagram" style="max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div class="data-flow">
+                    <div class="component" style="background: linear-gradient(135deg, #cd7f32, #b8860b); color: white;">🥉 Bronze<br>"The Landing Zone"</div>
+                    <div class="arrow">→</div>
+                    <div class="component" style="background: linear-gradient(135deg, #c0c0c0, #a8a8a8); color: white;">🥈 Silver<br>"The Workshop"</div>
+                    <div class="arrow">→</div>
+                    <div class="component" style="background: linear-gradient(135deg, #ffd700, #ffed4a); color: #333;">🥇 Gold<br>"The Showroom"</div>
+                </div>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card" style="border-color: #cd7f32; border-width: 3px;">
+                    <h4>🥉 Bronze Layer: "The Raw Truth"</h4>
+                    <div style="text-align: left; margin-top: 15px;">
+                        <p><strong>What it is:</strong> Exact copy of your source data</p>
+                        <p><strong>Think of it as:</strong> The warehouse where delivery trucks unload</p>
+                        <p><strong>Rules:</strong></p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Keep everything exactly as received</li>
+                            <li>Never delete the original data</li>
+                            <li>Add timestamps and source tracking</li>
+                            <li>Minimal processing - just store safely</li>
+                        </ul>
+                        <p><strong>Who uses it:</strong> Data engineers debugging issues, compliance audits</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card" style="border-color: #c0c0c0; border-width: 3px;">
+                    <h4>🥈 Silver Layer: "The Clean Room"</h4>
+                    <div style="text-align: left; margin-top: 15px;">
+                        <p><strong>What it is:</strong> Cleaned, validated, and enriched data</p>
+                        <p><strong>Think of it as:</strong> The workshop where things get fixed and improved</p>
+                        <p><strong>Rules:</strong></p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Remove duplicates and fix errors</li>
+                            <li>Standardize formats and values</li>
+                            <li>Add business logic and calculations</li>
+                            <li>Keep detailed history of changes</li>
+                        </ul>
+                        <p><strong>Who uses it:</strong> Data scientists, advanced analysts doing exploration</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card" style="border-color: #ffd700; border-width: 3px;">
+                    <h4>🥇 Gold Layer: "The Executive Suite"</h4>
+                    <div style="text-align: left; margin-top: 15px;">
+                        <p><strong>What it is:</strong> Business-ready, aggregated insights</p>
+                        <p><strong>Think of it as:</strong> The showroom where everything is perfect</p>
+                        <p><strong>Rules:</strong></p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Pre-calculated business metrics</li>
+                            <li>Optimized for fast queries</li>
+                            <li>Easy-to-understand table structures</li>
+                            <li>Ready for dashboards and reports</li>
+                        </ul>
+                        <p><strong>Who uses it:</strong> Business analysts, executives, automated reports</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <h3>🤔 Quick Understanding Check!</h3>
+                <div class="quiz-question">
+                    <strong>Q1:</strong> If you needed to investigate why a customer's order was processed incorrectly, which layer would you start with? <br>
+                    <em>Answer: Bronze! You'd need to see the exact original data as it came from the source system.</em>
+                </div>
+                <div class="quiz-question">
+                    <strong>Q2:</strong> If your CEO wants to see "total sales by region for last quarter," which layer should have this ready? <br>
+                    <em>Answer: Gold! This business metric should be pre-calculated and ready to display instantly.</em>
+                </div>
+                <div class="quiz-question">
+                    <strong>Q3:</strong> You're a data scientist exploring customer behavior patterns. Which layer gives you the best balance of clean data and flexibility? <br>
+                    <em>Answer: Silver! Clean enough to trust, detailed enough to explore freely.</em>
+                </div>
+            </div>
+            
+            <div class="key-takeaway">
+                🎯 <strong>Key Takeaway:</strong> Medallion Architecture is like having a three-star organization system - Bronze keeps the originals safe, Silver makes things clean and usable, and Gold serves up exactly what business users need!
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h2>🎓 Congratulations! You've Mastered Data Architecture!</h2>
+            
+            <div style="text-align: left; margin: 30px 0;">
+                <h3 style="color: white; margin-bottom: 20px;">🧠 What You Now Understand:</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                        <strong>📚 Data Warehouse:</strong><br>
+                        Like a perfectly organized library - great for reports, but rigid and expensive
+                    </div>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                        <strong>🌊 Data Lake:</strong><br>
+                        Like a storage unit - holds everything cheaply, but can become a mess without organization
+                    </div>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                        <strong>🏠 Lakehouse:</strong><br>
+                        Like a smart home - combines the space of a lake with the organization of a warehouse
+                    </div>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                        <strong>∆ Delta Lake:</strong><br>
+                        Like a security system - makes your data lake reliable with transaction logs and time travel
+                    </div>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                        <strong>🧱 Databricks:</strong><br>
+                        Like a butler - handles all the complex infrastructure so you can focus on insights
+                    </div>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                        <strong>🥇🥈🥉 Medallion:</strong><br>
+                        Like a three-star organization system - Bronze (raw), Silver (clean), Gold (business-ready)
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.2); padding: 25px; border-radius: 15px; margin: 30px 0;">
+                <h3 style="color: white; margin-bottom: 15px;">🎯 The Modern Data Stack Recommendation:</h3>
+                <p style="font-size: 1.1em; line-height: 1.6;">
+                    <strong>For most companies today:</strong> Use a <strong>Lakehouse</strong> architecture with <strong>Delta Lake</strong> for reliability, 
+                    implement <strong>Medallion Architecture</strong> for organization, and consider <strong>Databricks</strong> if you want 
+                    managed infrastructure. This gives you the flexibility of a data lake with the reliability of a data warehouse, 
+                    all while being cost-effective and future-proof!
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 1.3em; font-weight: bold;">🚀 You're now ready to make informed decisions about data architecture!</p>
+                <p style="margin-top: 15px;">Remember: The best architecture is the one that fits your specific needs, budget, and team capabilities.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
